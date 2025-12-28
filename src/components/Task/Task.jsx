@@ -1,9 +1,8 @@
-import { useDispatch } from "react-redux";
-import { checkedTask, removeTask } from "../../slice/tasksSlice";
-
-
+import { useTodoStore } from "../../store/store";
 export const Task = ({ task }) => {
- const dispatch = useDispatch();
+ 
+  const removeTask = useTodoStore((state) => state.removeTask);
+ 
   return (
     <>
       <li className="todo__item todo-item">
@@ -12,7 +11,7 @@ export const Task = ({ task }) => {
           id="task-1"
           type="checkbox"
           checked={task.checked}
-          onChange={() => dispatch(checkedTask(task.id))}
+ 
         />
         <label className="todo-item__label" htmlFor="task-1">
           {task.label}
@@ -21,7 +20,7 @@ export const Task = ({ task }) => {
           className="todo-item__delete-button"
           aria-label="Delete"
           title="Delete"
-          onClick={() => dispatch(removeTask(task.id))}
+          onClick={() => removeTask(task.id)}
         >
           <svg
             width="20"

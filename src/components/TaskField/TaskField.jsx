@@ -1,19 +1,19 @@
-import { useDispatch, useSelector } from "react-redux";
-import { changeInput, addTask } from "../../slice/tasksSlice";
+import { useTodoStore } from "../../store/store";
 
 export const TaskField = () => {
-  const inputValue = useSelector((state) => state.taskField.inputValue);
-  const dispatch = useDispatch();
+  const inputValue = useTodoStore((state) => state.inputValue);
+  const setInputValue = useTodoStore((state) => state.setInputValue);
+  const addTask = useTodoStore((state) => state.addTask);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    dispatch(addTask());
+    addTask();
   };
   return (
     <form className="todo__form" onSubmit={handleSubmit}>
       <div className="todo__field field">
         <label className="field__label" htmlFor="new-task">
-          New task {inputValue}
+          New task
         </label>
         <input
           className="field__input"
@@ -21,7 +21,7 @@ export const TaskField = () => {
           placeholder=" "
           autoComplete="off"
           value={inputValue}
-          onChange={(e) => dispatch(changeInput(e.target.value))}
+          onChange={(e) => setInputValue(e.target.value)}
         />
       </div>
       <button className="button" type="submit">

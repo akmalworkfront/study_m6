@@ -1,14 +1,13 @@
-import { useDispatch, useSelector } from "react-redux";
-import { changeSearch } from "../../slice/tasksSlice";
+import { useTodoStore } from "../../store/store";
 
 export const SearchField = () => {
-  const searchValue = useSelector((state) => state.taskField.searchValue);
-  const dispatch = useDispatch();
+  const searchValue = useTodoStore((state) => state.searchValue);
+  const setSearchValue = useTodoStore((state) => state.setSearchValue);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    dispatch(changeSearch());
   };
+
   return (
     <form className="todo__form" onSubmit={handleSubmit}>
       <div className="todo__field field">
@@ -22,7 +21,7 @@ export const SearchField = () => {
           autoComplete="off"
           type="search"
           value={searchValue}
-          onChange={(e) => dispatch(changeSearch(e.target.value))}
+          onChange={(e) => setSearchValue(e.target.value)}
         />
       </div>
     </form>

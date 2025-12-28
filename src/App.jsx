@@ -1,22 +1,20 @@
 import { TaskField } from "./components/TaskField/TaskField";
 import { TasksList } from "./components/TasksList/TasksList";
-import { useDispatch, useSelector } from "react-redux";
-import { removeAllTasks } from "./slice/tasksSlice";
 import { SearchField } from "./components/SearchField/SearchField";
+import { useTodoStore } from "./store/store";
 
 const App = () => {
-  const { tasks } = useSelector((state) => state.taskField);
-  const dispatch = useDispatch();
+  const { tasks } = useTodoStore((state) => state);
 
-  
-  console.log(useSelector((state) => state.taskField));
+  const removeAllTasks = useTodoStore((state) => state.removeAllTasks);
+
+
   return (
-    
     <div className="todo">
       <h1 className="todo__title">To Do List</h1>
       <TaskField />
       <SearchField />
-      
+
       <div className="todo__info">
         <div className="todo__total-tasks">
           Total tasks: <span>{tasks.length}</span>
@@ -27,7 +25,7 @@ const App = () => {
             tasks.length > 0 ? "is-visible" : ""
           }`}
           type="button"
-          onClick={() => dispatch(removeAllTasks())}
+          onClick={() => removeAllTasks()}
         >
           Delete all
         </button>
